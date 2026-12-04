@@ -1,4 +1,4 @@
-import { getTanaman, tambah, cari, edit } from "./data/state.js";
+import { getTanaman, tambah, cari, edit, hapus } from "./data/state.js";
 import { cekInput } from "./utils/helpers.js";
 import { tampilkan } from "./ui/render.js";
 
@@ -18,7 +18,12 @@ const mulaiEdit = (id) => {
   idEdit = id;
 };
 
-const refresh = () => tampilkan(getTanaman(), mulaiEdit);
+const hapusData = (id) => {
+  hapus(id);
+  refresh();
+};
+
+const refresh = () => tampilkan(getTanaman(), mulaiEdit, hapusData);
 
 form.addEventListener("submit", (e) => {
   e.preventDefault();

@@ -14,3 +14,7 @@ export const edit = (idEdit, data) => {
   const index = tanaman.findIndex((t) => t.id === idEdit);
   tanaman[index] = { ...data, id: idEdit };
 };
+
+export const hapus = (idHapus) => {
+  tanaman = tanaman.filter((t) => t.id !== idHapus);
+};
