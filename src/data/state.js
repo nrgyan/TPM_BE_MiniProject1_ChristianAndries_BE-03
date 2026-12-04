@@ -7,3 +7,10 @@ export const tambah = (data) => {
   id++;
   tanaman.push({ ...data, id });
 };
+
+export const cari = (idCari) => tanaman.find((t) => t.id === idCari);
+
+export const edit = (idEdit, data) => {
+  const index = tanaman.findIndex((t) => t.id === idEdit);
+  tanaman[index] = { ...data, id: idEdit };
+};

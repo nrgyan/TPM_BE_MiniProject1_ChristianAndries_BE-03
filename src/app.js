@@ -1,4 +1,4 @@
-import { getTanaman, tambah } from "./data/state.js";
+import { getTanaman, tambah, cari, edit } from "./data/state.js";
 import { cekInput } from "./utils/helpers.js";
 import { tampilkan } from "./ui/render.js";
 
@@ -8,7 +8,17 @@ const jenis = document.querySelector("#jenis");
 const jumlah = document.querySelector("#jumlah");
 const pesan = document.querySelector("#pesan");
 
-const refresh = () => tampilkan(getTanaman());
+let idEdit = null;
+
+const mulaiEdit = (id) => {
+  const t = cari(id);
+  nama.value = t.nama;
+  jenis.value = t.jenis;
+  jumlah.value = t.jumlah;
+  idEdit = id;
+};
+
+const refresh = () => tampilkan(getTanaman(), mulaiEdit);
 
 form.addEventListener("submit", (e) => {
   e.preventDefault();
@@ -25,7 +35,12 @@ form.addEventListener("submit", (e) => {
     return;
   }
 
-  tambah(data);
+  if (idEdit === null) {
+    tambah(data);
+  } else {
+    edit(idEdit, data);
+    idEdit = null;
+  }
   console.log(getTanaman());
   pesan.textContent = "";
   form.reset();
