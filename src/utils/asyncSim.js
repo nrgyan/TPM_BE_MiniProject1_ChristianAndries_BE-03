@@ -10,4 +10,7 @@ export const ambilData = async () => {
 
 export const simpanData = async (data) => {
   await tunggu(500);
+  if (data.jumlah > 20) {
+    throw new Error("Gagal menyimpan, jumlah pot maksimal 20");
+  }
 };

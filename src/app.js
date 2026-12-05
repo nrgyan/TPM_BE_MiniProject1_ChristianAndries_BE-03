@@ -42,17 +42,21 @@ form.addEventListener("submit", async (e) => {
   }
 
   pesan.textContent = "Menyimpan...";
-  await simpanData(data);
-  if (idEdit === null) {
-    tambah(data);
-  } else {
-    edit(idEdit, data);
-    idEdit = null;
+  try {
+    await simpanData(data);
+    if (idEdit === null) {
+      tambah(data);
+    } else {
+      edit(idEdit, data);
+      idEdit = null;
+    }
+    console.log(getTanaman());
+    pesan.textContent = "";
+    form.reset();
+    refresh();
+  } catch (err) {
+    pesan.textContent = err.message;
   }
-  console.log(getTanaman());
-  pesan.textContent = "";
-  form.reset();
-  refresh();
 });
 
 const mulai = async () => {
