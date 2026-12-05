@@ -7,3 +7,7 @@ export const ambilData = async () => {
     { nama: "Lidah Buaya", jenis: "Kaktus", jumlah: 2 },
   ];
 };
+
+export const simpanData = async (data) => {
+  await tunggu(500);
+};

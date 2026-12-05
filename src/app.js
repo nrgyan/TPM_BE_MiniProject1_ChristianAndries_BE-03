@@ -1,6 +1,6 @@
 import { getTanaman, setTanaman, tambah, cari, edit, hapus } from "./data/state.js";
 import { cekInput } from "./utils/helpers.js";
-import { ambilData } from "./utils/asyncSim.js";
+import { ambilData, simpanData } from "./utils/asyncSim.js";
 import { tampilkan } from "./ui/render.js";
 
 const form = document.querySelector("#form");
@@ -26,7 +26,7 @@ const hapusData = (id) => {
 
 const refresh = () => tampilkan(getTanaman(), mulaiEdit, hapusData);
 
-form.addEventListener("submit", (e) => {
+form.addEventListener("submit", async (e) => {
   e.preventDefault();
 
   const data = {
@@ -41,6 +41,8 @@ form.addEventListener("submit", (e) => {
     return;
   }
 
+  pesan.textContent = "Menyimpan...";
+  await simpanData(data);
   if (idEdit === null) {
     tambah(data);
   } else {
