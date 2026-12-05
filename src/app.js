@@ -1,5 +1,6 @@
-import { getTanaman, tambah, cari, edit, hapus } from "./data/state.js";
+import { getTanaman, setTanaman, tambah, cari, edit, hapus } from "./data/state.js";
 import { cekInput } from "./utils/helpers.js";
+import { ambilData } from "./utils/asyncSim.js";
 import { tampilkan } from "./ui/render.js";
 
 const form = document.querySelector("#form");
@@ -52,4 +53,11 @@ form.addEventListener("submit", (e) => {
   refresh();
 });
 
-refresh();
+const mulai = async () => {
+  pesan.textContent = "Memuat data...";
+  setTanaman(await ambilData());
+  pesan.textContent = "";
+  refresh();
+};
+
+mulai();

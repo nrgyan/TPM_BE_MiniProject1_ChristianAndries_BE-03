@@ -1,0 +1,9 @@
+const tunggu = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+export const ambilData = async () => {
+  await tunggu(1000);
+  return [
+    { nama: "Monstera", jenis: "Indoor", jumlah: 1 },
+    { nama: "Lidah Buaya", jenis: "Kaktus", jumlah: 2 },
+  ];
+};

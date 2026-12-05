@@ -3,6 +3,11 @@ let id = 0;
 
 export const getTanaman = () => tanaman;
 
+export const setTanaman = (data) => {
+  tanaman = data.map((t, i) => ({ ...t, id: i + 1 }));
+  id = data.length;
+};
+
 export const tambah = (data) => {
   id++;
   tanaman.push({ ...data, id });
