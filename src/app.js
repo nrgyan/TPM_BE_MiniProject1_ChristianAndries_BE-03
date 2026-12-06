@@ -21,6 +21,10 @@ const mulaiEdit = (id) => {
 
 const hapusData = (id) => {
   hapus(id);
+  if (idEdit === id) {
+    idEdit = null;
+    form.reset();
+  }
   refresh();
 };
 
@@ -30,7 +34,7 @@ form.addEventListener("submit", async (e) => {
   e.preventDefault();
 
   const data = {
-    nama: nama.value,
+    nama: nama.value.trim(),
     jenis: jenis.value,
     jumlah: Number(jumlah.value),
   };
