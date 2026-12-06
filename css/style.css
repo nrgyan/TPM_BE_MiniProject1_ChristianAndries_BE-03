@@ -1,16 +1,80 @@
 body {
   font-family: Arial, sans-serif;
-  margin: 30px;
+  max-width: 480px;
+  margin: 40px auto;
+  padding: 0 16px;
+  background-color: #f1f7f1;
+  color: #2f3e2f;
 }
 
-label,
-input,
-select,
-button {
+h1 {
+  color: #2e7d32;
+}
+
+#form {
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+label {
   display: block;
-  margin-top: 8px;
+  margin-top: 12px;
+  font-weight: bold;
+}
+
+input,
+select {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 6px;
+  padding: 8px;
+  border: 1px solid #c8d6c8;
+  border-radius: 6px;
+}
+
+button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  background-color: #2e7d32;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #1b5e20;
+}
+
+#form button {
+  margin-top: 16px;
+  width: 100%;
 }
 
 #pesan {
-  color: red;
+  color: #c62828;
+}
+
+#daftar p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: white;
+  padding: 12px;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+#daftar p button:first-of-type {
+  margin-left: auto;
+}
+
+#daftar p button:last-of-type {
+  background-color: #c62828;
+}
+
+#daftar p button:last-of-type:hover {
+  background-color: #8e0000;
 }
