@@ -50,7 +50,6 @@ form.addEventListener("submit", async (e) => {
       edit(idEdit, data);
       idEdit = null;
     }
-    console.log(getTanaman());
     pesan.textContent = "";
     form.reset();
     refresh();
